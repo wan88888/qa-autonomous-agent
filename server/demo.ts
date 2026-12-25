@@ -1,0 +1,7 @@
+import type { Express } from 'express';
+export function mountDemo(app: Express) {
+  const shell = (body: string) => `<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Northstar · QA 测试沙盒</title><style>body{font:16px system-ui;background:#f3f5fb;color:#202b43;max-width:860px;margin:80px auto;padding:24px}nav{display:flex;gap:20px}a{color:#6554c0}main{padding:36px;background:white;border:1px solid #e3e7f0;border-radius:18px;margin-top:32px}button{background:#6554c0;color:white;border:0;padding:14px 24px;border-radius:9px;font:inherit;cursor:pointer}.note{color:#68738d}h1{font-size:40px}</style></head><body><nav><b>✦ NORTHSTAR</b><a href="/demo">首页</a><a href="/demo/about">关于产品</a><a href="/demo/catalog">产品目录</a></nav><main>${body}</main><p class="note">QA Lab 内置沙盒 · 有意植入异常，用于验证检测与复现链路。无真实业务数据。</p></body></html>`;
+  app.get('/demo', (_req, res) => res.type('html').send(shell('<p>为探索而造</p><h1>每一个细节，都值得验证。</h1><p>这是一个可以安全探索的示例商店。Agent 将访问页面、收集异常并尝试复现。</p><button type="button" onclick="throw new Error(\'DEMO: product details failed to render\')">查看详情</button>')));
+  app.get('/demo/about', (_req, res) => res.type('html').send(shell('<h1>关于 Northstar</h1><p>此页面正常工作。它是缺陷检测的阴性对照页面。</p><a href="/demo">返回首页</a>')));
+  app.get('/demo/catalog', (_req, res) => res.status(503).type('html').send(shell('<h1>产品目录暂时不可用</h1><p>DEMO: catalog service unavailable</p><a href="/demo">返回首页</a>')));
+}
